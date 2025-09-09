@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الساعة الرقمية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .digital-clock {
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .pulse-dot {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .rotate-hand {
+            transform-origin: bottom center;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .analog-clock {
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(20px);
+        }
+        
+        .clock-number {
+            position: absolute;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 floating-animation">Digital Clock</h1>
+            <p class="text-blue-200 text-xl">Current Time</p>
+        </div>
+
+        <!-- Digital Clock Section -->
+        <div class="max-w-4xl mx-auto mb-12">
+            <div class="glow-effect bg-black/30 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                <div class="text-center">
+                    <!-- Time Display -->
+                    <div class="digital-clock text-6xl md:text-8xl font-bold text-blue-300 mb-4" id="digitalTime">
+                        12:00:00
+                    </div>
+                    
+                    <!-- AM/PM and Seconds -->
+                    <div class="flex justify-center items-center gap-8 mb-6">
+                        <div class="text-2xl md:text-3xl text-blue-400 font-bold" id="ampm">AM</div>
+                        <div class="pulse-dot w-4 h-4 bg-blue-400 rounded-full"></div>
+                        <div class="text-2xl md:text-3xl text-blue-400 font-bold" id="seconds">00</div>
+                    </div>
+                    
+                    <!-- Date Display -->
+                    <div class="text-xl md:text-2xl text-white/80" id="currentDate">
+                       tuesday, 9 september 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analog Clock Section -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="analog-clock rounded-full w-80 h-80 md:w-96 md:h-96 mx-auto relative border-4 border-white/30">
+                <!-- Clock Numbers -->
+                <div class="clock-number" style="top: 10px; left: 50%; transform: translateX(-50%);">12</div>
+                <div class="clock-number" style="top: 50%; right: 10px; transform: translateY(-50%);">3</div>
+                <div class="clock-number" style="bottom: 10px; left: 50%; transform: translateX(-50%);">6</div>
+                <div class="clock-number" style="top: 50%; left: 10px; transform: translateY(-50%);">9</div>
+                
+                <!-- Center Dot -->
+                <div class="absolute top-1/2 left-1/2 w-4 h-4 bg-white rounded-full transform -translate-x-1/2 -translate-y-1/2 z-30"></div>
+                
+                <!-- Hour Hand -->
+                <div id="hourHand" class="rotate-hand absolute top-1/2 left-1/2 w-1 bg-white rounded-full z-20" 
+                     style="height: 60px; margin-left: -2px; margin-top: -60px;"></div>
+                
+                <!-- Minute Hand -->
+                <div id="minuteHand" class="rotate-hand absolute top-1/2 left-1/2 w-0.5 bg-blue-300 rounded-full z-20" 
+                     style="height: 80px; margin-left: -1px; margin-top: -80px;"></div>
+                
+                <!-- Second Hand -->
+                <div id="secondHand" class="rotate-hand absolute top-1/2 left-1/2 w-0.5 bg-red-400 rounded-full z-20" 
+                     style="height: 90px; margin-left: -1px; margin-top: -90px;"></div>
+            </div>
+        </div>
+
+        <!-- Time Zones -->
+        <div class="max-w-6xl mx-auto mb-12">
+            <div class="glow-effect bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                <h2 class="text-3xl font-bold text-white mb-6 text-center">UTC  </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center bg-white/10 rounded-xl p-4 border border-white/20">
+                        <h3 class="text-white font-bold text-lg mb-2">sa</h3>
+                        <div class="text-2xl text-blue-300 font-mono" id="riyadhTime">--:--:--</div>
+                    </div>
+                    <div class="text-center bg-white/10 rounded-xl p-4 border border-white/20">
+                        <h3 class="text-white font-bold text-lg mb-2">🇪🇬 </h3>
+                        <div class="text-2xl text-blue-300 font-mono" id="cairoTime">--:--:--</div>
+                    </div>
+                    <div class="text-center bg-white/10 rounded-xl p-4 border border-white/20">
+                        <h3 class="text-white font-bold text-lg mb-2">🇬🇧 </h3>
+                        <div class="text-2xl text-blue-300 font-mono" id="londonTime">--:--:--</div>
+                    </div>
+                    <div class="text-center bg-white/10 rounded-xl p-4 border border-white/20">
+                        <h3 class="text-white font-bold text-lg mb-2">🇺🇸 </h3>
+                        <div class="text-2xl text-blue-300 font-mono" id="nyTime">--:--:--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clock Settings -->
+        <div class="max-w-2xl mx-auto">
+            <div class="glow-effect bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                <h2 class="text-3xl font-bold text-white mb-6 text-center"> Clock Settings </h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-bold"> 24-hour format </span>
+                        <button id="formatToggle" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all duration-200">
+                            activate
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-bold"> show seconds</span>
+                        <button id="secondsToggle" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-all duration-200">
+                            active
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-bold"> Analog Clock </span>
+                        <button id="analogToggle" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-all duration-200">
+                            active
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="script.js">
+</script></body>
+</html>
